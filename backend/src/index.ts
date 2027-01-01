@@ -1,6 +1,9 @@
 import { createServer } from 'node:http';
 import { Readable } from 'node:stream';
 import { handleBackendRequest } from './app.ts';
+import { loadBackendEnv } from './env.ts';
+
+loadBackendEnv();
 
 const port = Number(process.env.PORT || 4000);
 const host = process.env.HOST || '0.0.0.0';

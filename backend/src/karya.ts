@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from '
 import path from 'node:path';
 import type { DatabaseSync } from 'node:sqlite';
 import { getDatabase, getSeedProjects, type ProjectRow } from './db.ts';
+import { WORKSPACE_DIR } from './env.ts';
 import type { KaryaData, KaryaRecord } from './types.ts';
 
 export class FormError extends Error {
@@ -36,7 +37,7 @@ const ALLOWED_IKON = new Set([
 
 export function getUploadsDir(): string {
   const configured = process.env.UPLOADS_DIR?.trim();
-  return configured ? path.resolve(configured) : path.resolve(process.cwd(), '..', '.local', 'uploads');
+  return configured ? path.resolve(configured) : path.resolve(WORKSPACE_DIR, '.local', 'uploads');
 }
 
 function toRecord(row: ProjectRow): KaryaRecord {

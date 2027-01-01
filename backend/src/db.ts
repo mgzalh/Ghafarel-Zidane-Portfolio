@@ -1,6 +1,7 @@
 import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { BACKEND_DIR, WORKSPACE_DIR } from './env.ts';
 import type { KaryaData } from './types.ts';
 
 export interface ProjectRow {
@@ -17,7 +18,7 @@ let seedCache: KaryaData[] | null = null;
 
 export function getSeedProjects(): KaryaData[] {
   if (!seedCache) {
-    const seedPath = path.join(process.cwd(), 'seed.json');
+    const seedPath = path.join(BACKEND_DIR, 'seed.json');
     seedCache = JSON.parse(readFileSync(seedPath, 'utf8')) as KaryaData[];
   }
   return seedCache;
@@ -26,7 +27,7 @@ export function getSeedProjects(): KaryaData[] {
 export function getDatabasePath(): string {
   const configured = process.env.DATABASE_PATH?.trim();
   if (configured) return configured;
-  return path.resolve(process.cwd(), '..', '.local', 'portfolio.sqlite');
+  return path.resolve(WORKSPACE_DIR, '.local', 'portfolio.sqlite');
 }
 
 export function getDatabase(customPath?: string): DatabaseSync {
@@ -62,7 +63,7 @@ export function closeDatabase(customPath?: string): void {
 }
 
 function runMigrations(db: DatabaseSync): void {
-  const drizzleDir = path.join(process.cwd(), 'drizzle');
+  const drizzleDir = path.join(BACKEND_DIR, 'drizzle');
   const migrations = readdirSync(drizzleDir)
     .filter((f) => f.endsWith('.sql'))
     .sort();

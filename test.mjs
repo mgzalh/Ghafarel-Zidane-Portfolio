@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { loadBackendEnv } from './backend/dist/env.js';
 
 function getFreePort() {
   return new Promise((resolve, reject) => {
@@ -280,5 +281,33 @@ test('Integrasi Backend Node.js + Frontend React/Next.js terpisah', async () => 
     await stopChild(frontend.child);
     await stopChild(backend.child);
     rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('Backend memuat .env dan .env.local tanpa menimpa env proses', () => {
+  const workspaceDir = mkdtempSync(path.join(tmpdir(), 'gz-env-'));
+  const backendDir = path.join(workspaceDir, 'backend');
+  mkdirSync(backendDir, { recursive: true });
+
+  try {
+    writeFileSync(
+      path.join(workspaceDir, '.env'),
+      'ADMIN_PASSWORD=dari-root-env\nADMIN_SESSION_SECRET=secret-root-env\nEXTRA_ROOT=ok\n'
+    );
+    writeFileSync(
+      path.join(workspaceDir, '.env.local'),
+      'ADMIN_PASSWORD="dari-root-local"\nADMIN_SESSION_SECRET=secret-root-local\n'
+    );
+    writeFileSync(path.join(backendDir, '.env'), 'BACKEND_ONLY=1\n');
+
+    const targetEnv = { ADMIN_SESSION_SECRET: 'sudah-diatur-proses' };
+    loadBackendEnv({ workspaceDir, backendDir, targetEnv });
+
+    assert.equal(targetEnv.ADMIN_PASSWORD, 'dari-root-local');
+    assert.equal(targetEnv.EXTRA_ROOT, 'ok');
+    assert.equal(targetEnv.BACKEND_ONLY, '1');
+    assert.equal(targetEnv.ADMIN_SESSION_SECRET, 'sudah-diatur-proses');
+  } finally {
+    rmSync(workspaceDir, { recursive: true, force: true });
   }
 });

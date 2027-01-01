@@ -18,6 +18,9 @@ Buka `http://127.0.0.1:4173` untuk portofolio atau `http://127.0.0.1:4173/admin`
 
 ## Menjalankan Lokal (Tanpa Docker)
 
+1. Salin `.env.example` menjadi `.env.local` lalu atur `ADMIN_PASSWORD` dan `ADMIN_SESSION_SECRET`.
+2. Pasang dependensi dan jalankan server lokal:
+
 ```bash
 npm run install:all
 npm run dev
