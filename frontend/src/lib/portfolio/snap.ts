@@ -1,5 +1,96 @@
 let snapping = false;
 
+const HAND_SVG = `
+  <svg viewBox="0 0 180 220" aria-hidden="true">
+    <defs>
+      <linearGradient id="gz-skin" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#f7f3eb"/>
+        <stop offset="58%" stop-color="#e5dfd3"/>
+        <stop offset="100%" stop-color="#b9b0a1"/>
+      </linearGradient>
+      <linearGradient id="gz-shade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#cfc7b9"/>
+        <stop offset="100%" stop-color="#9e9587"/>
+      </linearGradient>
+      <linearGradient id="gz-cuff" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#1d1d1f"/>
+        <stop offset="100%" stop-color="#0b0b0c"/>
+      </linearGradient>
+    </defs>
+
+    <g class="tangan-wrap">
+      <!-- Jari telunjuk di belakang -->
+      <g class="jari-telunjuk">
+        <path d="M81 95 C77 73, 76 49, 77 32 C77.5 23, 89 23, 89.5 32 C90.5 50, 91 73, 92 94 Z"
+          fill="url(#gz-shade)" stroke="#141414" stroke-width="2.1" stroke-linejoin="round"/>
+        <path d="M80.5 55 Q84 53.5 87.5 55 M80 73 Q84.5 71.5 88.5 73"
+          fill="none" stroke="#141414" stroke-width="1.2" stroke-opacity=".35" stroke-linecap="round"/>
+      </g>
+
+      <!-- Telapak tangan & jari manis / kelingking terlipat -->
+      <g class="telapak">
+        <path d="M74 166 L66 132 C61 114, 67 96, 80 89 L106 86 C119 86, 128 95, 128 109 L126 137 C125 149, 118 158, 113 167 Z"
+          fill="url(#gz-skin)" stroke="#141414" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- Jari manis terlipat -->
+        <path d="M104 91 C113 89, 120 94, 119 103 L116 121 C115 128, 105 128, 103 121 L101 102 Z"
+          fill="url(#gz-shade)" stroke="#141414" stroke-width="2" stroke-linejoin="round"/>
+        <!-- Jari kelingking terlipat -->
+        <path d="M116 99 C124 98, 129 104, 128 112 L125 127 C124 133, 115 133, 114 126 L113 110 Z"
+          fill="url(#gz-shade)" stroke="#141414" stroke-width="2" stroke-linejoin="round"/>
+        <!-- Garis kontur telapak -->
+        <path d="M75 124 Q88 129 98 142" fill="none" stroke="#141414" stroke-width="1.4" stroke-opacity=".28" stroke-linecap="round"/>
+      </g>
+
+      <!-- Jari tengah berartikulasi (pangkal -> ruas ujung) -->
+      <g class="jari-tengah-pangkal">
+        <path d="M92 94 C89 81, 86 71, 84 63 C83 56, 95 54, 97 62 C99 71, 102 82, 104 92 Z"
+          fill="url(#gz-skin)" stroke="#141414" stroke-width="2.1" stroke-linejoin="round"/>
+        <g class="jari-tengah-ujung">
+          <path d="M84 65 C79 58, 74 52, 70 47 C67 42, 75 35, 81 40 C86 46, 92 53, 96 61 Z"
+            fill="url(#gz-skin)" stroke="#141414" stroke-width="2.1" stroke-linejoin="round"/>
+          <path d="M74 44 Q77 41.5 80 43" fill="none" stroke="#141414" stroke-width="1.15" stroke-opacity=".38" stroke-linecap="round"/>
+        </g>
+      </g>
+
+      <!-- Ibu jari di depan -->
+      <g class="ibu-jari">
+        <path d="M68 138 C59 124, 58 103, 62 84 C65 69, 68 55, 70 45 C71.5 38, 82 39, 82 47 C81.5 59, 79 75, 78 90 C84 103, 88 119, 84 137 Z"
+          fill="url(#gz-skin)" stroke="#141414" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M66 86 Q72 84.5 76 87 M72 48 Q75.5 46.5 78.5 49"
+          fill="none" stroke="#141414" stroke-width="1.2" stroke-opacity=".35" stroke-linecap="round"/>
+      </g>
+
+      <!-- Manset / lengan jas -->
+      <g class="manset">
+        <path d="M69 164 Q91 157 115 164 L120 226 L63 226 Z"
+          fill="url(#gz-cuff)" stroke="#f2eee6" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M74 172 Q91 167 110 172" fill="none" stroke="#f2eee6" stroke-width="1" stroke-opacity=".32" stroke-linecap="round"/>
+        <circle cx="105" cy="189" r="2.8" fill="#141414" stroke="#f2eee6" stroke-width="1.2"/>
+      </g>
+
+      <!-- Efek ledakan jentikan tepat di titik temu jari (74, 46) -->
+      <g class="ledakan" transform="translate(74 46)">
+        <circle class="gelombang-utama" cx="0" cy="0" r="8" fill="none" stroke="#fff8ea" stroke-width="2"/>
+        <circle class="gelombang-hangat" cx="0" cy="0" r="8" fill="none" stroke="#ffad4a" stroke-width="1.4"/>
+        <circle class="kilau-pusat" cx="0" cy="0" r="6" fill="#fff7e2"/>
+        <g class="sinar">
+          <path d="M0 -11 L0 -26" stroke="#fff8ea" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M-10 -6 L-23 -15" stroke="#ffb049" stroke-width="2" stroke-linecap="round"/>
+          <path d="M10 -6 L22 -14" stroke="#fff8ea" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M-11 4 L-24 9" stroke="#fff8ea" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M8 7 L19 15" stroke="#ffb049" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
+        <g class="percik">
+          <circle cx="-17" cy="-21" r="1.7" fill="#ffd89c"/>
+          <circle cx="16" cy="-22" r="1.4" fill="#ffffff"/>
+          <circle cx="-27" cy="-2" r="1.5" fill="#ff9b32"/>
+          <circle cx="23" cy="3" r="1.3" fill="#fff4df"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+`;
+
 export function snapBack(calm: boolean, restore: () => void): void {
   if (snapping) return;
   if (calm) {
@@ -8,27 +99,18 @@ export function snapBack(calm: boolean, restore: () => void): void {
   }
   snapping = true;
   const root = document.documentElement;
-  const siap =
-    '<g fill="none"><path fill="#d67d00" d="M10.89 2.063c1.87-.935 3.71 1.333 4.086 2.413l-3.478 5.282s.172-.602-.825-2.76c-.47-1.018-2.683-3.485.217-4.935"/><path fill="#ffc83d" d="M15.506 3.19L6.923 15.77A9.46 9.46 0 0 0 5 21.5a9.5 9.5 0 0 0 17.76 4.696l4.163-5.943a2.687 2.687 0 0 0-1.883-4.211a2.68 2.68 0 0 0-3.74-3.615a2.681 2.681 0 0 0-3.462-3.257l2.068-2.92a2.68 2.68 0 1 0-4.4-3.06"/><path fill="#d67d00" d="M17.885 9.154L15.6 12.2a.5.5 0 0 0 .8.6l2.802-3.736a2.7 2.7 0 0 0-1.318.09m3.452 3.251l-2.226 2.783a.5.5 0 1 0 .78.624l3.028-3.784a2.7 2.7 0 0 0-1.582.377M23.1 18.7l1.989-2.652c.341.047.678.16.992.345L23.9 19.3a.5.5 0 0 1-.8-.6"/></g>';
-  const lepas =
-    '<g fill="none"><path fill="#ffc83d" d="M11.438 24.313c-1.727-4.216-5.704-5.84-6.579-6.745c-.875-.907-.973-2.595 0-3.63c1.258-1.34 2.57-.995 4.094-.094c.516.304 2.219 1.437 2.219 1.437V5.031c0-2.11 1.262-3.041 2.422-3.041s2.562 1.166 2.562 3.041V9s.611-1.313 2.408-1.313s2.311 1.625 2.311 1.625s.383-.851 2.055-.851c1.578 0 2.242 1.648 2.242 1.648s.57-.601 1.976-.601c1.079 0 2.977 1.523 2.977 3.164c0 7.09-.702 17.318-10.095 17.318c-2.49.01-6.866-1.462-8.593-5.677"/><path fill="#d67d00" d="M12.156 5.984c0-2.261.5-3.517.924-3.933c-.99.239-1.908 1.181-1.908 2.98v8.875c.01.58.015 1.095.015 1.492c0 .797.97.86.97 0zm4 3.016l-.008 3.516a.5.5 0 1 0 1 0V8.024c-.718.389-.992.976-.992.976m4.719.313s.21-.468 1-.71v2.928a.5.5 0 0 1-1 0zm4.297.797l-.008-.02v3.41a.5.5 0 1 0 1 0V9.621c-.695.175-.992.488-.992.488"/></g>';
 
   const fx = document.createElement('div');
   fx.id = 'snapfx';
   fx.setAttribute('aria-hidden', 'true');
-  fx.innerHTML = `<canvas></canvas><svg viewBox="0 0 32 50">
-    <path d="M10 30q6-3 13 0l1 24H9z" fill="#111" stroke="#fff" stroke-width=".5"/>
-    <g class="siap">${siap}</g>
-    <g class="jentik">${lepas}
-      <circle class="gelombang" cx="6" cy="12" r="5" fill="none" stroke="#fff" stroke-width=".7"/>
-      <path class="kilat" d="M3 13l-4-2M5 9L3 4M9 7V1" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></g></svg>`;
+  fx.innerHTML = `<canvas></canvas>${HAND_SVG}`;
   document.body.append(fx);
 
   const canvas = fx.querySelector('canvas')!;
   const c = canvas.getContext('2d')!;
   const w = innerWidth;
   const h = innerHeight;
-  const lama = 2200;
+  const lama = 2100;
   const jauh = Math.hypot(w / 2, h) + 40;
   canvas.width = w;
   canvas.height = h;
@@ -108,5 +190,5 @@ export function snapBack(calm: boolean, restore: () => void): void {
       () => tabur(performance.now()),
       () => tabur(performance.now())
     );
-  }, 1000);
+  }, 900);
 }
