@@ -1,0 +1,38 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ghafarel-zidane-backend
+    ports:
+      - "4000:4000"
+    environment:
+      PORT: 4000
+      HOST: 0.0.0.0
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-ghafarel-admin}
+      ADMIN_SESSION_SECRET: ${ADMIN_SESSION_SECRET:-dev-session-secret-ghafarel-zidane-local-2026}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://127.0.0.1:4173,http://localhost:4173}
+      DATABASE_PATH: /app/data/portfolio.sqlite
+      UPLOADS_DIR: /app/data/uploads
+    volumes:
+      - portfolio_data:/app/data
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ghafarel-zidane-frontend
+    ports:
+      - "4173:4173"
+    environment:
+      PORT: 4173
+      HOSTNAME: 0.0.0.0
+      BACKEND_URL: http://backend:4000
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  portfolio_data:

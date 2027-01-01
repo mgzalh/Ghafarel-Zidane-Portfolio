@@ -1,0 +1,150 @@
+@media (max-width: 1024px) {
+  .cases-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kontak-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  :root {
+    --u: calc(100vw / 390);
+    --nav-h: 52px;
+  }
+
+  .site-header {
+    top: 10px;
+  }
+
+  .site-nav {
+    padding: 0 8px 0 18px;
+  }
+
+  .nav-track {
+    display: none;
+  }
+
+  .nav-burger {
+    display: flex;
+  }
+
+  #beranda {
+    height: auto;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: 78px;
+  }
+
+  .fr {
+    font-size: 12px;
+  }
+
+  .js .fr {
+    --fx: 0;
+    --fy: 0;
+  }
+
+  .fr.t {
+    top: 76px !important;
+  }
+
+  .fr.b {
+    top: auto !important;
+    bottom: 14px !important;
+    color: var(--i);
+    background: rgba(255, 255, 255, 0.88);
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+
+  .fr.lf {
+    left: 16px !important;
+  }
+
+  .fr.rt {
+    right: 16px !important;
+  }
+
+  .hero {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    padding: 58px 16px 20px;
+    font-size: clamp(28px, 8.6vw, 38px);
+  }
+
+  .hero .l {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 0.25em;
+    white-space: normal;
+  }
+
+  .hero .l:last-child {
+    padding-left: 0;
+  }
+
+  .por {
+    position: relative;
+    left: 50%;
+    bottom: auto;
+    width: min(115vw, 440px);
+    height: auto;
+    aspect-ratio: 1000 / 790;
+    flex: none;
+    margin-top: auto;
+  }
+
+  #intro {
+    min-height: 620px;
+    align-items: flex-end;
+  }
+
+  .shade {
+    background: linear-gradient(180deg, rgba(10, 10, 10, 0.22) 20%, rgba(10, 10, 10, 0.94) 58%);
+  }
+
+  .ini {
+    left: 16px;
+    top: 76px;
+    font-size: 96px;
+  }
+
+  .intro-content {
+    width: 100%;
+    padding: 250px 20px 56px;
+  }
+
+  .kicker-dark {
+    color: #d5d5d5;
+  }
+
+  .row4 {
+    grid-template-columns: 1fr;
+  }
+
+  .tr.th {
+    display: none;
+  }
+
+  .tr {
+    grid-template-columns: 1fr auto;
+    gap: 6px 14px;
+    padding: 18px 4px;
+  }
+
+  .tr > * {
+    grid-column: 1;
+  }
+
+  .tr .im {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    align-self: center;
+  }
+}

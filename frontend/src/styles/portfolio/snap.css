@@ -1,0 +1,18 @@
+#snapfx{position:fixed;inset:0;z-index:400;pointer-events:none;view-transition-name:snapfx}
+#snapfx canvas{position:absolute;inset:0;width:100%;height:100%}
+#snapfx svg{position:absolute;left:calc(50% - 65px);bottom:-2px;width:130px;overflow:visible;transform-origin:50% 100%;filter:grayscale(1) brightness(1.18) drop-shadow(1px 0 0 #111) drop-shadow(-1px 0 0 #111) drop-shadow(0 -1px 0 #111) drop-shadow(0 8px 14px #0007);animation:tangan 2.9s cubic-bezier(.3,.7,.3,1) forwards}
+#snapfx .jentik,#snapfx.snap .siap{display:none}
+#snapfx.snap .jentik{display:block}
+#snapfx .kilat{animation:kilat .45s .05s both}
+@keyframes tangan{0%{translate:0 105%}17%{translate:0 -10px}22%,27%{translate:0 0;scale:1;rotate:0deg}33%{scale:1.06 .9;rotate:-9deg}36%{scale:.95 1.12;rotate:11deg}42%{scale:1;rotate:-3deg}48%,72%{translate:0 0;rotate:0deg}100%{translate:0 110%}}
+#snapfx .gelombang{transform-box:fill-box;transform-origin:center;animation:gelombang .55s ease-out both}
+@keyframes gelombang{from{scale:.2;opacity:1}to{scale:3;opacity:0}}
+@keyframes kilat{0%,50%{opacity:1}to{opacity:0}}
+@property --snap{syntax:"<length>";inherits:false;initial-value:-160px}
+@keyframes sapu{from{--snap:-160px}to{--snap:var(--reach)}}
+.snapping::view-transition-old(root){z-index:2;mix-blend-mode:normal;animation:sapu 2.2s linear forwards;
+  mask-image:radial-gradient(circle at 50% 100%,#0000 calc(var(--snap) + 150px),#000 calc(var(--snap) + 151px)),var(--grain),radial-gradient(circle at 50% 100%,#0000 var(--snap),#000 calc(var(--snap) + 1px));
+  mask-size:100% 100%,150px 150px,100% 100%;mask-composite:add,intersect,add}
+.snapping::view-transition-new(root),.snapping::view-transition-new(snapfx){animation:none;mix-blend-mode:normal}
+.snapping::view-transition-old(snapfx){display:none}
+.snapping::view-transition-group(snapfx){z-index:3}

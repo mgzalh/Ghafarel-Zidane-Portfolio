@@ -1,0 +1,798 @@
+/* ---------- BERANDA (HERO) ---------- */
+#beranda {
+  height: clamp(720px, 62vw, 920px);
+  border-bottom: 1px solid var(--l);
+  touch-action: pan-y pinch-zoom;
+}
+
+.fr {
+  font-size: clamp(12px, calc(var(--u) * 12.5), 14px);
+  line-height: 1.35;
+  font-weight: 450;
+  z-index: 4;
+}
+
+.fr.t.lf {
+  left: 2.78vw;
+  top: clamp(92px, 6.4vw, 108px);
+}
+
+.fr.t.rt {
+  right: 2.78vw;
+  top: clamp(92px, 6.4vw, 108px);
+  text-align: right;
+}
+
+.fr.b.lf {
+  left: 2.78vw;
+  top: auto;
+  bottom: clamp(32px, 4.5vw, 68px);
+}
+
+.fr.b.rt {
+  right: 2.78vw;
+  top: auto;
+  bottom: clamp(32px, 4.5vw, 68px);
+  text-align: right;
+}
+
+.hero {
+  position: absolute;
+  z-index: 3;
+  left: 2.78vw;
+  right: 2.78vw;
+  top: clamp(134px, 10.4vw, 154px);
+  font-size: clamp(48px, 7.6vw, 114px);
+}
+
+.hero .l {
+  position: relative;
+  z-index: 3;
+}
+
+.hero .l:last-child {
+  z-index: 3;
+  padding-left: 0;
+}
+
+.hero .w {
+  overflow: visible;
+}
+
+.por {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  left: 50%;
+  height: clamp(340px, 34.5vw, 500px);
+  aspect-ratio: 1000 / 790;
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+.por img,
+.por-shadow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.por-shadow {
+  opacity: 0.82;
+}
+
+.por img {
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.por img,
+.por canvas {
+  filter: contrast(1.12);
+}
+
+.por canvas {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100vw, 320%);
+  height: clamp(100%, 100svh, 190%);
+  opacity: 0;
+}
+
+.por.is-moving canvas {
+  opacity: 1;
+}
+
+.por.is-moving img {
+  opacity: 0;
+}
+
+/* ---------- 01 TENTANG (#intro) ---------- */
+#intro {
+  min-height: clamp(640px, 58vw, 860px);
+  background: var(--i);
+  color: #fff;
+  --g: #8d8d8d;
+  --l: rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  scroll-margin-top: 76px;
+}
+
+#intro .grain {
+  opacity: 0.34;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 25% 50%;
+  transform-origin: 28% 50%;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 10, 10, 0.15) 28%, rgba(10, 10, 10, 0.94) 68%);
+}
+
+.grain {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background: var(--n);
+  background-size: 200px 200px;
+  mix-blend-mode: screen;
+  opacity: 0.34;
+}
+
+.ini {
+  left: clamp(24px, 4.2vw, 64px);
+  top: clamp(72px, 6vw, 96px);
+  font-size: clamp(96px, 14vw, 220px);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  z-index: 2;
+  opacity: 0.88;
+}
+
+.intro-content {
+  position: relative;
+  z-index: 3;
+  margin-left: auto;
+  width: min(52%, 680px);
+  padding: clamp(110px, 10vw, 150px) clamp(24px, 5vw, 72px) clamp(64px, 6vw, 96px) 24px;
+}
+
+.intro-title {
+  font-size: clamp(30px, 3.2vw, 48px);
+  margin-bottom: 24px;
+  color: #ffffff;
+}
+
+.intro-copy {
+  max-width: 480px;
+  font-size: clamp(15.5px, 1.15vw, 18px);
+  line-height: 1.65;
+  color: #d3d3d3;
+}
+
+/* ---------- 02 LAYANAN (#layanan) ---------- */
+.row4 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.sv {
+  display: flex;
+  gap: clamp(18px, 2vw, 30px);
+  align-items: flex-start;
+  padding: clamp(24px, 2.5vw, 36px);
+  background: #f8f8f8;
+  border: 1px solid #e1e1e1;
+  border-radius: 18px;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.sv:hover {
+  border-color: #b7b7b7;
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+.sv em {
+  font:
+    300 clamp(36px, 3.2vw, 52px) / 1 var(--bodyfont),
+    sans-serif;
+  color: #9d9d9d;
+  min-width: 58px;
+  flex: none;
+}
+
+.sv h3 {
+  font-size: clamp(19px, 1.55vw, 23px);
+  font-weight: 550;
+  margin-bottom: 8px;
+  color: var(--i);
+}
+
+.sv p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--m);
+}
+
+/* ---------- 03 KARYA PILIHAN (#portofolio) ---------- */
+.cases-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.case-card {
+  background: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease,
+    border-color 0.28s ease;
+}
+
+.case-card:hover {
+  transform: translateY(-4px);
+  border-color: #b8b8b8;
+  box-shadow: 0 24px 44px -30px rgba(10, 10, 10, 0.32);
+}
+
+.case-preview {
+  aspect-ratio: 16 / 10;
+  background: #141414;
+  border-bottom: 1px solid #dddddd;
+  position: relative;
+  overflow: hidden;
+}
+
+.case-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.case-card:hover .case-img {
+  transform: scale(1.03);
+}
+
+.case-mockup {
+  width: 100%;
+  height: 100%;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.08), transparent 45%),
+    linear-gradient(145deg, #171717 0%, #0b0b0b 100%);
+  color: #ffffff;
+}
+
+.mockup-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mockup-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.mockup-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  display: block;
+}
+
+.mockup-url {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.65);
+  letter-spacing: 0.02em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mockup-center {
+  margin: auto 0;
+  padding: 12px 4px;
+}
+
+.mockup-cat {
+  display: inline-block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.62);
+  margin-bottom: 8px;
+}
+
+.mockup-name {
+  font-size: clamp(24px, 2.2vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.mockup-sub {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.case-body {
+  padding: 24px 26px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.case-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--m);
+}
+
+.case-title {
+  font-size: clamp(21px, 1.7vw, 26px);
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--i);
+}
+
+.case-headline {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #393939;
+}
+
+.case-desc {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--m);
+}
+
+.case-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.case-tags span {
+  font-size: 12px;
+  font-weight: 500;
+  color: #3c3c3c;
+  background: var(--surface);
+  border: 1px solid #e1e1e1;
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.case-foot {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid #ebebeb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.case-role {
+  font-size: 13px;
+  color: var(--m);
+}
+
+.case-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 17px;
+  border-radius: 999px;
+  background: var(--i);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  border: 0;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.case-btn:hover {
+  background: #2b2b2b;
+  transform: translateY(-1px);
+}
+
+/* ---------- 04 REKAM JEJAK (#rekam-jejak) ---------- */
+.table-wrap {
+  border-top: 1px solid #cfcfcf;
+}
+
+.tr {
+  display: grid;
+  grid-template-columns:
+    minmax(160px, 1.15fr) 110px minmax(110px, 0.85fr) minmax(220px, 1.9fr) minmax(130px, 0.9fr);
+  align-items: center;
+  gap: 20px;
+  padding: 22px 14px;
+  border-bottom: 1px solid var(--l);
+  transition: background 0.2s ease;
+}
+
+.tr:not(.th):hover {
+  background: #f6f6f6;
+}
+
+.tr.th {
+  padding: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--m);
+  border-bottom: 1px solid #cfcfcf;
+}
+
+.nm {
+  font-size: 17.5px;
+  font-weight: 550;
+  color: var(--i);
+}
+
+.nm a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.nm a:hover {
+  border-color: var(--i);
+}
+
+.tr-year,
+.tr-role,
+.tr-contrib {
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.im {
+  text-align: right;
+}
+
+.im strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--i);
+}
+
+.im small {
+  display: block;
+  font-size: 12.5px;
+  color: var(--m);
+  margin-top: 2px;
+}
+
+/* ---------- 05 KONTAK (#kontak) ---------- */
+.kontak-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+  margin-top: 10px;
+}
+
+.kontak-title {
+  font-size: clamp(34px, 4.4vw, 62px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin-bottom: 18px;
+  color: #ffffff;
+}
+
+.kontak-sub {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #b7b7b7;
+  max-width: 480px;
+  margin-bottom: 28px;
+}
+
+.kontak-direct {
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.kontak-label {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #8e8e8e;
+  margin-bottom: 8px;
+}
+
+.kontak-email {
+  font-size: clamp(18px, 1.6vw, 24px);
+  font-weight: 500;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  padding-bottom: 3px;
+  transition: border-color 0.2s ease;
+}
+
+.kontak-email:hover {
+  border-color: #ffffff;
+}
+
+.kontak-form {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  padding: clamp(22px, 2.6vw, 34px);
+}
+
+.kontak-form label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a7a7a7;
+  margin-bottom: 6px;
+}
+
+.kontak-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 135px;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  resize: vertical;
+  font:
+    15.5px / 1.55 var(--bodyfont),
+    sans-serif;
+  color: #ffffff;
+  padding: 10px 0;
+}
+
+.kontak-form textarea::placeholder {
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.kontak-form textarea:focus {
+  outline: none;
+  border-bottom-color: #ffffff;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.kontak-form button {
+  height: 44px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--i);
+  font:
+    600 14px var(--bodyfont),
+    sans-serif;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.kontak-form button:hover {
+  background: #e5e5e5;
+  transform: translateY(-1px);
+}
+
+.form-note {
+  font-size: 13px;
+  color: #999999;
+}
+
+.mark {
+  position: relative;
+  margin-top: clamp(52px, 6.5vw, 96px);
+  margin-bottom: 24px;
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.92;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.94);
+  overflow: hidden;
+}
+
+.foot {
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13.5px;
+  color: #9d9d9d;
+}
+
+.foot a:hover {
+  color: #ffffff;
+}
+
+/* ---------- PROJECT MODAL ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.is-open {
+  display: flex;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.modal-panel {
+  position: relative;
+  z-index: 1;
+  width: min(560px, 100%);
+  background: #ffffff;
+  color: var(--i);
+  border-radius: 22px;
+  padding: 30px;
+  box-shadow: 0 28px 60px -20px rgba(0, 0, 0, 0.45);
+}
+
+.modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--l);
+  background: var(--surface);
+  color: var(--i);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.modal-meta {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--m);
+  margin-bottom: 10px;
+}
+
+.modal-title {
+  font-size: 28px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.modal-desc {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: #3e3e3e;
+  margin-bottom: 18px;
+}
+
+.modal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.modal-tags span {
+  font-size: 12.5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--l);
+}
+
+.modal-foot {
+  padding-top: 16px;
+  border-top: 1px solid var(--l);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.modal-role {
+  font-size: 13.5px;
+  color: var(--m);
+}
+
+.modal-cta {
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--i);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.modal-cta.is-disabled {
+  background: var(--surface);
+  color: var(--m);
+  border: 1px solid var(--l);
+  pointer-events: none;
+}

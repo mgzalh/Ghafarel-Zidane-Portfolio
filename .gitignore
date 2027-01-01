@@ -1,0 +1,11 @@
+dist/
+.next/
+.local/
+.github/modernize/
+node_modules/
+.env*
+!.env.example
+*.db
+*.sqlite*
+tsconfig.tsbuildinfo
+.DS_Store

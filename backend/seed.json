@@ -1,0 +1,50 @@
+[
+  {
+    "nama": "Sandira",
+    "warna": "#a74a26",
+    "judul": "Sandira",
+    "deskripsi": "Di Sandira, warga bisa mengusulkan ide untuk desa, memberi suara, lalu mengikuti perkembangan usulan mereka.",
+    "teknologi": [],
+    "kategori": "Partisipasi warga",
+    "tahun": "",
+    "peran": "Web Developer",
+    "catat": true,
+    "hasil": "Website",
+    "kontribusi": "Membangun situs untuk usulan dan pemungutan suara warga.",
+    "keterangan": "",
+    "url": "https://www.sandira.my.id/",
+    "contoh": false
+  },
+  {
+    "nama": "Saung Ngariung",
+    "warna": "#315849",
+    "judul": "Saung Ngariung",
+    "deskripsi": "Saya membuat situs Saung Ngariung. Buka situsnya untuk melihat tampilan dan mencoba navigasinya secara langsung.",
+    "teknologi": [],
+    "kategori": "Website",
+    "tahun": "",
+    "peran": "Web Developer",
+    "catat": true,
+    "hasil": "Website",
+    "kontribusi": "Merancang dan membangun website Saung Ngariung.",
+    "keterangan": "",
+    "url": "https://saungngariung.xo.je/?i=1",
+    "contoh": false
+  },
+  {
+    "nama": "Masjid An-Nur",
+    "warna": "#243d63",
+    "judul": "Masjid An-Nur",
+    "deskripsi": "Situs Masjid An-Nur Tanjung Anom ini saya buat agar jamaah bisa mengakses informasi masjid dari mana saja.",
+    "teknologi": [],
+    "kategori": "Komunitas",
+    "tahun": "",
+    "peran": "Web Developer",
+    "catat": true,
+    "hasil": "Website",
+    "kontribusi": "Membangun website Masjid An-Nur Tanjung Anom.",
+    "keterangan": "",
+    "url": "https://www.masjidannur.web.id/",
+    "contoh": false
+  }
+]

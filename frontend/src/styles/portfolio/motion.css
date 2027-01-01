@@ -1,0 +1,185 @@
+@media (prefers-reduced-motion: no-preference) {
+  .js .grid .v {
+    transform: scaleY(0);
+  }
+  .js .grid .h {
+    transform: scaleX(0);
+  }
+  .grid i {
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--d, 0) * 50ms);
+  }
+  .js .go #beranda .grid i,
+  .js .grid.in i {
+    transform: none;
+  }
+  .js [data-j] .w > span {
+    transform: translateY(105%);
+    transition: 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--d) * 40ms);
+  }
+  .js .fr {
+    transform: translate3d(var(--fx, 0), var(--fy, 0), 0);
+    transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.48s;
+    will-change: transform;
+  }
+  .js .fr.t.lf {
+    --fx: 26vw;
+    --fy: 15vh;
+  }
+  .js .fr.t.rt {
+    --fx: -26vw;
+    --fy: 15vh;
+  }
+  .js .fr.b.lf {
+    --fx: 26vw;
+    --fy: -26vh;
+  }
+  .js .fr.b.rt {
+    --fx: -26vw;
+    --fy: -26vh;
+  }
+  .js .go .fr {
+    transform: translate3d(0, 0, 0);
+  }
+  .js .fr[data-j] .w > span {
+    transition-duration: 0.45s;
+    transition-delay: calc(var(--d) * 28ms);
+  }
+  .js .in [data-j] .w > span,
+  .js [data-j].in .w > span,
+  .js .go .fr .w > span {
+    transform: none;
+  }
+  .js .hero .w > span {
+    opacity: 1;
+    transform: none;
+  }
+  .js .hero .w.rr > span {
+    transform: none;
+  }
+  .js .go .hero .w > span {
+    opacity: 1;
+    transform: none;
+  }
+  .js .por {
+    transform: translateX(-50%);
+    filter: none;
+  }
+  .js .go .por {
+    transform: translateX(-50%);
+    filter: none;
+    animation: porFloat 5.6s ease-in-out 1.4s infinite alternate;
+  }
+  .js .r {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.6s ease calc(var(--d, 0) * 60ms),
+      transform 0.6s ease calc(var(--d, 0) * 60ms);
+  }
+  .js .r.in {
+    opacity: 1;
+    transform: none;
+  }
+  .js .tr:not(.th) > * {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.55s ease,
+      transform 0.55s ease;
+  }
+  .js .tr:not(.th).in > * {
+    opacity: 1;
+    transform: none;
+  }
+  .js .tr:not(.th) > :nth-child(2) {
+    transition-delay: 50ms;
+  }
+  .js .tr:not(.th) > :nth-child(3) {
+    transition-delay: 100ms;
+  }
+  .js .tr:not(.th) > :nth-child(4) {
+    transition-delay: 150ms;
+  }
+  .js .tr:not(.th) > :nth-child(5) {
+    transition-delay: 200ms;
+  }
+  .js .face {
+    transform: scale(1.08);
+    transition: transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .js #intro.in .face {
+    transform: none;
+  }
+  #intro.in .face img {
+    animation: faceLive 9s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  .js .ini {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.7s;
+  }
+  .js #intro.in .ini {
+    clip-path: inset(0);
+  }
+  #intro .grain {
+    animation: grainLive 0.42s steps(1) infinite;
+    will-change: transform;
+  }
+  .js .mark .w > span {
+    transition-duration: 0.8s;
+    transition-delay: calc(var(--d) * 25ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-bubble,
+  .nav-link,
+  .case-card,
+  .sv {
+    transition: none !important;
+  }
+  .por,
+  #intro .grain,
+  #intro .face img {
+    animation: none !important;
+  }
+}
+
+@keyframes grainLive {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  16% {
+    transform: translate3d(-4%, -6%, 0);
+  }
+  33% {
+    transform: translate3d(5%, -3%, 0);
+  }
+  50% {
+    transform: translate3d(-6%, 5%, 0);
+  }
+  66% {
+    transform: translate3d(4%, 6%, 0);
+  }
+  83% {
+    transform: translate3d(-2%, 3%, 0);
+  }
+}
+
+@keyframes faceLive {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+@keyframes porFloat {
+  0% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0) scale(1.022);
+  }
+}
