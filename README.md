@@ -7,14 +7,18 @@ Proyek ini dipisahkan menjadi dua layanan independen:
 ## Menjalankan dengan Docker
 
 1. Pastikan **Docker Desktop** sudah berjalan.
-2. (Opsional) Atur `ADMIN_PASSWORD` dan `ADMIN_SESSION_SECRET` di `.env` (bawaan: `ghafarel-admin`).
+2. (Opsional) Atur `ADMIN_PASSWORD` dan `ADMIN_SESSION_SECRET` di `.env` atau `.env.local` (bawaan Docker jika kosong: `ghafarel-admin`).
 3. Jalankan kedua container (`backend` + `frontend`):
 
 ```bash
-docker compose up --build -d
+npm run docker:up
 ```
 
+Perintah `npm run docker:up` otomatis memuat `.env` dan `.env.local`. Jika memakai `docker compose up --build -d` langsung, variabel dibaca dari `.env` (atau `--env-file .env.local`).
+
 Buka `http://127.0.0.1:4173` untuk portofolio atau `http://127.0.0.1:4173/admin` untuk admin.
+
+Perintah Docker lain: `npm run docker:ps`, `npm run docker:logs`, dan `npm run docker:down`.
 
 ## Menjalankan Lokal (Tanpa Docker)
 

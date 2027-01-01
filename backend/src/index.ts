@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { Readable } from 'node:stream';
 import { handleBackendRequest } from './app.ts';
+import { closeDatabase } from './db.ts';
 import { loadBackendEnv } from './env.ts';
 
 loadBackendEnv();
@@ -57,3 +58,20 @@ const server = createServer(async (req, res) => {
 server.listen(port, host, () => {
   console.log(`Backend API berjalan di http://${host}:${port}`);
 });
+
+let shuttingDown = false;
+function shutdown() {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  server.close(() => {
+    closeDatabase();
+    process.exit(0);
+  });
+  setTimeout(() => {
+    closeDatabase();
+    process.exit(0);
+  }, 3000).unref();
+}
+
+process.on('SIGINT', shutdown);
+process.on('SIGTERM', shutdown);

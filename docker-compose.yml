@@ -4,8 +4,9 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     container_name: ghafarel-zidane-backend
+    init: true
     ports:
-      - "4000:4000"
+      - "${BACKEND_PORT:-4000}:4000"
     environment:
       PORT: 4000
       HOST: 0.0.0.0
@@ -23,8 +24,9 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
     container_name: ghafarel-zidane-frontend
+    init: true
     ports:
-      - "4173:4173"
+      - "${FRONTEND_PORT:-4173}:4173"
     environment:
       PORT: 4173
       HOSTNAME: 0.0.0.0

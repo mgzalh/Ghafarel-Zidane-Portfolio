@@ -9,7 +9,9 @@
     "start": "node scripts/start.mjs",
     "typecheck": "npm --prefix backend run typecheck && npm --prefix frontend run typecheck",
     "test": "node --test test.mjs",
-    "docker:up": "docker compose up --build -d",
-    "docker:down": "docker compose down"
+    "docker:up": "node scripts/docker.mjs up --build -d",
+    "docker:down": "node scripts/docker.mjs down",
+    "docker:logs": "node scripts/docker.mjs logs -f",
+    "docker:ps": "node scripts/docker.mjs ps"
   }
 }
