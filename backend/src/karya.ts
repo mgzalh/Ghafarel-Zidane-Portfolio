@@ -4,6 +4,7 @@ import path from 'node:path';
 import type { DatabaseSync } from 'node:sqlite';
 import { getDatabase, getSeedProjects, type ProjectRow } from './db.ts';
 import { WORKSPACE_DIR } from './env.ts';
+import { collectProjectTranslatableTexts, translateTexts } from './translate.ts';
 import type { KaryaData, KaryaRecord } from './types.ts';
 
 export class FormError extends Error {
@@ -230,6 +231,10 @@ export async function saveProject(
   }
 
   publicCache.delete(db);
+  const toPrewarm = collectProjectTranslatableTexts(data);
+  if (toPrewarm.length) {
+    void translateTexts(toPrewarm, 'en', db).catch(() => {});
+  }
   return { id: actualId, visible: Boolean(visible), status: row ? 200 : 201 };
 }
 

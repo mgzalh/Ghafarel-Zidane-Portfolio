@@ -1,6 +1,7 @@
 import type { KaryaRecord, SiteSettings } from '@/lib/types';
 import { mapRekamJejak, PORTFOLIO_CONFIG, splitJLines, toWhatsappDigits } from './config';
 import {
+  ensureProjectTranslations,
   LANG_STORAGE_KEY,
   PORTFOLIO_I18N,
   translateProjectText,
@@ -500,6 +501,32 @@ export function bootPortfolio(karyaList: KaryaRecord[], settings: SiteSettings):
     el.innerHTML = html;
   }
 
+  function renderRekamRows(lang: PortfolioLang): void {
+    const tbl = $('#tbl');
+    if (!tbl) return;
+    const t = PORTFOLIO_I18N[lang];
+    if (rekamList.length) tbl.setAttribute('aria-label', t.rekam.tableLabel);
+    if (!rekamList.length) {
+      tbl.textContent = t.rekam.empty;
+      return;
+    }
+    $$('.tr.th span', tbl).forEach((cell, idx) => {
+      if (t.rekam.headers[idx]) cell.textContent = t.rekam.headers[idx];
+    });
+    $$<HTMLElement>('.tr[data-rekam-idx]', tbl).forEach((row) => {
+      const item = rekamList[Number(row.dataset.rekamIdx)];
+      if (!item) return;
+      const role = row.querySelector('.tr-role');
+      const contrib = row.querySelector('.tr-contrib');
+      const resStrong = row.querySelector('.im strong');
+      const resSmall = row.querySelector('.im small');
+      if (role) role.textContent = translateProjectText(item.peran, lang);
+      if (contrib) contrib.textContent = translateProjectText(item.kontribusi, lang);
+      if (resStrong) resStrong.textContent = translateProjectText(item.hasil, lang);
+      if (resSmall) resSmall.textContent = translateProjectText(item.keterangan, lang);
+    });
+  }
+
   function applyLanguage(lang: PortfolioLang): void {
     currentLang = lang;
     root.lang = lang;
@@ -583,29 +610,7 @@ export function bootPortfolio(karyaList: KaryaRecord[], settings: SiteSettings):
     setText('#rekamKicker', t.rekam.kicker);
     renderHeadingSpec($('#rekamTitle'), t.rekam.title);
     setText('#rekamDesc', t.rekam.desc);
-    const tbl = $('#tbl');
-    if (tbl) {
-      if (rekamList.length) tbl.setAttribute('aria-label', t.rekam.tableLabel);
-      if (!rekamList.length) {
-        tbl.textContent = t.rekam.empty;
-      } else {
-        $$('.tr.th span', tbl).forEach((cell, idx) => {
-          if (t.rekam.headers[idx]) cell.textContent = t.rekam.headers[idx];
-        });
-        $$<HTMLElement>('.tr[data-rekam-idx]', tbl).forEach((row) => {
-          const item = rekamList[Number(row.dataset.rekamIdx)];
-          if (!item) return;
-          const role = row.querySelector('.tr-role');
-          const contrib = row.querySelector('.tr-contrib');
-          const resStrong = row.querySelector('.im strong');
-          const resSmall = row.querySelector('.im small');
-          if (role) role.textContent = translateProjectText(item.peran, lang);
-          if (contrib) contrib.textContent = translateProjectText(item.kontribusi, lang);
-          if (resStrong) resStrong.textContent = translateProjectText(item.hasil, lang);
-          if (resSmall) resSmall.textContent = translateProjectText(item.keterangan, lang);
-        });
-      }
-    }
+    renderRekamRows(lang);
 
     setText('#kontakKicker', t.kontak.kicker);
     renderHeadingSpec($('#kontakTitle'), t.kontak.title);
@@ -623,6 +628,16 @@ export function bootPortfolio(karyaList: KaryaRecord[], settings: SiteSettings):
     refreshScrollMetrics();
     const activeIdx = navLinks.findIndex((l) => l.dataset.section === activeSection);
     if (activeIdx >= 0) moveBubbleToIndex(activeIdx);
+
+    if (lang === 'en') {
+      void ensureProjectTranslations(karyaList, 'en').then((updated) => {
+        if (updated && currentLang === 'en') {
+          renderRekamRows('en');
+          refreshShelfLanguage?.();
+          refreshScrollMetrics();
+        }
+      });
+    }
   }
 
   $$<HTMLButtonElement>('.lang-btn[data-lang]').forEach((btn) => {
@@ -1052,6 +1067,7 @@ export function bootPortfolio(karyaList: KaryaRecord[], settings: SiteSettings):
       shelfBooted = true;
       const [{ createBookPrinter }] = await Promise.all([import('./cetak')]);
       const printBook = createBookPrinter();
+      printBook.setLang(currentLang);
 
       const mod = (x: number, n: number) => ((x % n) + n) % n;
       const unit = (x: number) => Math.min(1, Math.max(0, x));
@@ -1228,9 +1244,12 @@ export function bootPortfolio(karyaList: KaryaRecord[], settings: SiteSettings):
       }
 
       refreshShelfLanguage = () => {
+        printBook.setLang(currentLang);
         const prefix = PORTFOLIO_I18N[currentLang].portofolio.openBook;
         for (const b of books) b.button.setAttribute('aria-label', prefix + b.project.nama);
         if (ready) {
+          draw();
+          prewarmCovers();
           label();
           setStory();
         }

@@ -1,3 +1,4 @@
+import type { KaryaRecord } from '@/lib/types';
 import { PORTFOLIO_CONFIG } from './config';
 
 export type PortfolioLang = 'id' | 'en';
@@ -26,24 +27,94 @@ const EXACT_PROJECT_EN: Record<string, string> = {
     'Built the Masjid An-Nur Tanjung Anom website.',
 };
 
+const dynamicProjectEn = new Map<string, string>();
+const inFlightTranslations = new Set<string>();
+let activeBatchPromise: Promise<boolean> | null = null;
+
 export function translateProjectText(value: string, lang: PortfolioLang): string {
   if (lang === 'id' || !value) return value;
   const trimmed = value.trim();
   if (EXACT_PROJECT_EN[trimmed]) return EXACT_PROJECT_EN[trimmed];
-
-  if (trimmed.startsWith('Merancang dan membangun website ')) {
-    return `Designed and built the ${trimmed.slice('Merancang dan membangun website '.length)}`;
-  }
-  if (trimmed.startsWith('Merancang dan membangun ')) {
-    return `Designed and built ${trimmed.slice('Merancang dan membangun '.length)}`;
-  }
-  if (trimmed.startsWith('Membangun website ')) {
-    return `Built the ${trimmed.slice('Membangun website '.length)}`;
-  }
-  if (trimmed.startsWith('Membangun situs ')) {
-    return `Built the ${trimmed.slice('Membangun situs '.length)}`;
-  }
+  const cached = dynamicProjectEn.get(trimmed);
+  if (cached) return cached;
   return value;
+}
+
+/** Muat terjemahan otomatis untuk teks proyek dinamis dari backend (sekali per teks). */
+export async function ensureProjectTranslations(
+  karyaList: KaryaRecord[],
+  lang: PortfolioLang
+): Promise<boolean> {
+  if (lang === 'id' || !karyaList.length) return false;
+
+  const missing: string[] = [];
+  const seen = new Set<string>();
+  for (const item of karyaList) {
+    const candidates = [
+      item.kategori,
+      item.deskripsi,
+      item.peran,
+      item.peranLama || '',
+      item.kontribusi,
+      item.hasil,
+      item.keterangan,
+    ];
+    for (const raw of candidates) {
+      const trimmed = (raw || '').trim();
+      if (
+        !trimmed ||
+        seen.has(trimmed) ||
+        EXACT_PROJECT_EN[trimmed] ||
+        dynamicProjectEn.has(trimmed) ||
+        inFlightTranslations.has(trimmed) ||
+        !/[a-zA-Z\u00C0-\u024F]/.test(trimmed)
+      ) {
+        continue;
+      }
+      seen.add(trimmed);
+      missing.push(trimmed);
+    }
+  }
+
+  if (!missing.length) {
+    return activeBatchPromise ? activeBatchPromise : false;
+  }
+
+  for (const text of missing) inFlightTranslations.add(text);
+
+  const run = (async () => {
+    try {
+      const res = await fetch('/api/public/translate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ lang, texts: missing }),
+        cache: 'no-store',
+      });
+      if (!res.ok) return false;
+      const data = (await res.json().catch(() => null)) as {
+        translations?: Record<string, string>;
+      } | null;
+      const translations = data?.translations;
+      if (!translations) return false;
+      let changed = false;
+      for (const [src, dst] of Object.entries(translations)) {
+        if (typeof dst === 'string' && dst.trim() && dynamicProjectEn.get(src) !== dst) {
+          dynamicProjectEn.set(src, dst);
+          changed = true;
+        }
+      }
+      return changed;
+    } catch {
+      return false;
+    } finally {
+      for (const text of missing) inFlightTranslations.delete(text);
+    }
+  })();
+
+  activeBatchPromise = run.finally(() => {
+    if (activeBatchPromise === run) activeBatchPromise = null;
+  });
+  return activeBatchPromise;
 }
 
 export const PORTFOLIO_I18N = {

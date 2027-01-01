@@ -4,8 +4,11 @@ import { mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSyn
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
 import { loadBackendEnv } from './backend/dist/env.js';
+import { getDatabase, closeDatabase } from './backend/dist/db.js';
+import { translateTexts } from './backend/dist/translate.js';
 
 function getFreePort() {
   return new Promise((resolve, reject) => {
@@ -128,7 +131,7 @@ test('Integrasi Backend Node.js + Frontend React/Next.js terpisah', async () => 
       if (data instanceof FormData) {
         body = data;
       } else if (data && typeof data === 'object') {
-        if ((method === 'POST' && route.startsWith('/api/auth/')) || route === '/api/settings') {
+        if ((method === 'POST' && route.startsWith('/api/auth/')) || route === '/api/settings' || route === '/api/public/translate') {
           headers.set('content-type', 'application/json');
           body = JSON.stringify(data);
         } else {
@@ -277,6 +280,12 @@ test('Integrasi Backend Node.js + Frontend React/Next.js terpisah', async () => 
     assert(clearedCookie.includes('gz_admin=;') && clearedCookie.includes('Max-Age=0'));
     cookie = '';
     assert.equal((await call('/api/karya')).status, 401);
+
+    assert.equal((await call('/api/public/translate', 'GET', null, { auth: false })).status, 405);
+    assert.equal((await call('/api/public/translate', 'POST', { lang: 'xx', texts: ['tes'] }, { auth: false })).status, 400);
+    const idTranslateRes = await call('/api/public/translate', 'POST', { lang: 'id', texts: ['tes'] }, { auth: false });
+    assert.equal(idTranslateRes.status, 200);
+    assert.deepEqual(await idTranslateRes.json(), { translations: {} });
   } finally {
     await stopChild(frontend.child);
     await stopChild(backend.child);
@@ -309,5 +318,41 @@ test('Backend memuat .env dan .env.local tanpa menimpa env proses', () => {
     assert.equal(targetEnv.ADMIN_SESSION_SECRET, 'sudah-diatur-proses');
   } finally {
     rmSync(workspaceDir, { recursive: true, force: true });
+  }
+});
+
+test('Backend translateTexts melakukan cache SQLite dan deduplikasi tanpa panggilan ulang', async () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'gz-trans-'));
+  const dbPath = path.join(dir, 'translate.sqlite');
+  let db = getDatabase(dbPath);
+  let fetchCalls = 0;
+
+  try {
+    const fakeTranslator = async (text) => {
+      fetchCalls++;
+      return `EN:${text}`;
+    };
+
+    const first = await translateTexts(
+      ['Website pemesanan makanan', 'Website pemesanan makanan', 'https://example.com', '  '],
+      'en',
+      db,
+      fakeTranslator
+    );
+    assert.equal(fetchCalls, 1);
+    assert.deepEqual(first, { 'Website pemesanan makanan': 'EN:Website pemesanan makanan' });
+
+    closeDatabase(dbPath);
+    db = new DatabaseSync(dbPath);
+
+    const second = await translateTexts(['Website pemesanan makanan'], 'en', db, fakeTranslator);
+    assert.equal(fetchCalls, 1);
+    assert.deepEqual(second, { 'Website pemesanan makanan': 'EN:Website pemesanan makanan' });
+  } finally {
+    closeDatabase(dbPath);
+    try {
+      db.close();
+    } catch {}
+    rmSync(dir, { recursive: true, force: true });
   }
 });

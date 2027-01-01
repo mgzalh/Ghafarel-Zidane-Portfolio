@@ -1,5 +1,6 @@
 import type { KaryaRecord } from '@/lib/types';
 import { getBookEmblem, resolveEmblemId } from './emblems';
+import type { PortfolioLang } from './i18n';
 
 export interface BookSlot {
   project: KaryaRecord;
@@ -25,6 +26,7 @@ export function createBookPrinter() {
   const faces = new Map<string, HTMLCanvasElement>();
   const pictures = new Map<string, HTMLImageElement>();
   let magicMode = false;
+  let currentLang: PortfolioLang = 'id';
 
   const roman = (i: number): string =>
     i >= 40
@@ -225,7 +227,7 @@ export function createBookPrinter() {
     const { project: p, idx } = b;
     const emblemId = resolveEmblemId(p);
     const color = magicMode ? b.color : toMonochromeHex(b.color);
-    const kind = `${magicMode ? 'm' : 'g'}${spine ? 's' : 'c'}${p.id}${emblemId}${color}`;
+    const kind = `${currentLang}${magicMode ? 'm' : 'g'}${spine ? 's' : 'c'}${p.id}${emblemId}${color}`;
     if (faces.has(kind)) return faces.get(kind)!;
 
     const c = createCanvas(spine ? 80 : 380, 580, spine ? 1.25 : 1.2);
@@ -304,7 +306,8 @@ export function createBookPrinter() {
       c.fillStyle = '#605445';
       c.font = '10px "DM Mono",monospace';
       c.letterSpacing = '2px';
-      c.fillText(`GHAFAREL ZIDANE  ·  EDISI ${roman(idx + 1)}`, 202, 551, 285);
+      const editionWord = currentLang === 'en' ? 'EDITION' : 'EDISI';
+      c.fillText(`GHAFAREL ZIDANE  ·  ${editionWord} ${roman(idx + 1)}`, 202, 551, 285);
     }
 
     texture(c, spine, idx);
@@ -314,7 +317,7 @@ export function createBookPrinter() {
 
   function paint(b: BookSlot, spine: boolean): void {
     const dst = spine ? b.spine : b.cover;
-    const modeTag = magicMode ? 'm' : 'g';
+    const modeTag = `${currentLang}${magicMode ? 'm' : 'g'}`;
     if (dst.dataset.ink === modeTag) return;
     const src = imprint(b, spine);
     dst.width = src.width;
@@ -325,6 +328,9 @@ export function createBookPrinter() {
 
   paint.setMagic = (value: boolean) => {
     magicMode = value;
+  };
+  paint.setLang = (value: PortfolioLang) => {
+    currentLang = value;
   };
   paint.roman = roman;
   paint.load = async (projects: KaryaRecord[]) => {

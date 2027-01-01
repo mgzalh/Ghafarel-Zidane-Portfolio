@@ -15,6 +15,7 @@ import {
   saveProject,
 } from './karya.ts';
 import { getSiteSettings, saveSiteSettings } from './settings.ts';
+import { translateTexts } from './translate.ts';
 
 const SECURITY_HEADERS: Record<string, string> = {
   'Cache-Control': 'private, no-store',
@@ -86,6 +87,29 @@ export async function handleBackendRequest(request: Request): Promise<Response> 
 
     if (pathname === '/api/public/settings' && method === 'GET') {
       return json(getSiteSettings(), 200, request);
+    }
+
+    if (pathname === '/api/public/translate') {
+      if (method !== 'POST') {
+        return json({ error: 'Metode tidak sesuai.' }, 405, request);
+      }
+      const body = (await request.json().catch(() => null)) as {
+        lang?: unknown;
+        texts?: unknown;
+      } | null;
+      if (!body || !Array.isArray(body.texts)) {
+        return json({ error: 'Daftar teks terjemahan tidak valid.' }, 400, request);
+      }
+      const lang = body.lang === 'id' || body.lang === 'en' ? body.lang : null;
+      if (!lang) {
+        return json({ error: 'Bahasa target tidak didukung.' }, 400, request);
+      }
+      if (lang === 'id') {
+        return json({ translations: {} }, 200, request);
+      }
+      const texts = body.texts.filter((item): item is string => typeof item === 'string');
+      const translations = await translateTexts(texts, lang);
+      return json({ translations }, 200, request);
     }
 
     if (pathname === '/api/auth/session' && method === 'GET') {
