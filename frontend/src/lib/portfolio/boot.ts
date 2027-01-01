@@ -1062,7 +1062,8 @@ export function bootPortfolio(karyaList: KaryaRecord[], settings: SiteSettings):
       const mix = (a: number, b: number, t: number) => a + (b - a) * t;
       const px = (x: number) => x.toFixed(2) + 'px';
 
-      const count = Math.max(24, Math.ceil(stage.clientWidth / Math.max(34, stage.clientHeight * 0.08)));
+      const spanTarget = Math.max(stage.clientWidth, 1680) * 1.45 + 420;
+      const count = Math.max(36, Math.ceil(spanTarget / Math.max(34, stage.clientHeight * 0.08)));
       const size = projects.length;
       const n = Math.max(size, Math.ceil(count / size) * size);
       const middle = Math.floor(n / 2);
@@ -1414,8 +1415,9 @@ export function bootPortfolio(karyaList: KaryaRecord[], settings: SiteSettings):
           const { T, h, node, box, button } = b;
           const e = unit(b.v);
           const selected = b === focus;
-          const delta = mod(b.start - pivot + total / 2, total) - total / 2;
-          b.x = anchor + delta;
+          const wrapped = mod(anchor + b.start - pivot - W * 0.5 + total / 2, total) - total / 2;
+          b.x = W * 0.5 + wrapped;
+          const delta = b.x - anchor;
           if (!selected && (fade < 0.001 || b.x + b.span < -48 || b.x - b.span > W + 48)) {
             node.style.visibility = 'hidden';
             continue;
